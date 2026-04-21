@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Auth System</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <div class="card signup-card">
+        <h2>Registration Form</h2>
+        <form action="../script/register.php" method="POST">
+            
+            <div class="form-row">
+                <div class="input-group">
+                    <label>First Name</label>
+                    <input type="text" name="firstname" required>
+                </div>
+                <div class="input-group">
+                    <label>Last Name</label>
+                    <input type="text" name="lastname" required>
+                </div>
+                <div class="input-group">
+                    <label>Department</label>
+                    <select name="department">
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Systems">Information Systems</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="Male"> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                        <label><input type="radio" name="gender" value="Other"> Other</label>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Hobbies</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="hobbies[]" value="Reading"> Reading</label>
+                        <label><input type="checkbox" name="hobbies[]" value="Sports"> Sports</label>
+                        <label><input type="checkbox" name="hobbies[]" value="Music"> Music</label>
+                        <label><input type="checkbox" name="hobbies[]" value="Travel"> Travel</label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Others</label>
+                    <textarea name="others" rows="4"></textarea>
+                </div>
+            </div>
+
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+            <div class="form-row">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-primary">Register</button>
+                <button type="reset" class="btn-danger">Clear</button>
+            </div>
+        </form>
+        <p>Already a member? <a href="login.html">Login</a></p>
+    </div>
+
+</body>
+</html>

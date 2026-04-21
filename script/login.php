@@ -1,22 +1,26 @@
 <?php
-include "db.php";
-session_start();
+include "db.php"; //
+session_start(); //
 
-$email = $_POST['email'];
-$password = $_POST['password'];
+$username = $_POST['username']; //
+$password = $_POST['password']; //
 
-$result = $conn->query("SELECT * FROM users WHERE email='$email'");
+// Using prepared statements for security
+$stmt = $conn->prepare("SELECT username, password FROM users WHERE username = ?");
+$stmt->bind_param("s", $username);
+$stmt->execute();
+$result = $stmt->get_result();
 
 if ($result->num_rows > 0) {
     $user = $result->fetch_assoc();
-
-    if ($password == $user['password']) {
-        $_SESSION['user'] = $user['username'];
-        header("Location: ../pages/home.php");
+    // Verify hashed password
+    if (password_verify($password, $user['password'])) {
+        $_SESSION['user'] = $user['username']; //
+        header("Location: ../pages/home.php"); //
     } else {
-        echo "Wrong password";
+        echo "Invalid credentials.";
     }
 } else {
-    echo "User not found";
+    echo "User not found.";
 }
 ?>

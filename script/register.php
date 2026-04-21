@@ -1,13 +1,27 @@
 <?php
 include "db.php";
 
-$username = $_POST['username'];
-$email = $_POST['email'];
+$username = trim($_POST['username']);
+$email = trim($_POST['email']);
 $password = $_POST['password'];
 
-$sql = "INSERT INTO users VALUES (NULL, '$username', '$email', '$password')";
+// Basic Reliability Check: Don't allow empty fields
+if (empty($username) || empty($email) || empty($password)) {
+    die("Please fill in all fields.");
+}
 
-$conn->query($sql);
+// Secure hashing
+$hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-header("Location: ../pages/login.html");
+$stmt = $conn->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
+$stmt->bind_param("sss", $username, $email, $hashed_password);
+
+if ($stmt->execute()) {
+    header("Location: ../pages/login.html");
+} else {
+    echo "Error: " . $conn->error;
+}
+
+$stmt->close();
+$conn->close();
 ?>
